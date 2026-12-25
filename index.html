@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Auto Uploader — 개인용 로컬 업로드 도구</title>
+<meta name="description" content="YouTube Auto Uploader: 개인 운영자가 본인 PC(127.0.0.1)에서 본인 YouTube 채널에 영상을 업로드하기 위해 만든 로컬 도구입니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">YouTube Auto Uploader</a>
+    <nav aria-label="주요 메뉴">
+      <a href="./" aria-current="page">홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">서비스 약관</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>YouTube Auto Uploader</h1>
+  <p class="lead">개인 운영자가 <strong>본인 PC에서만</strong> 실행하는 YouTube 업로드 도구입니다.<br>
+  Google OAuth 2.0 동의 화면에 등록된 애플리케이션의 공식 홈페이지입니다.</p>
+  <p class="meta">운영: 개인 개발자(개인 운영자) · 최종 업데이트: 2026년 12월 25일</p>
+
+  <div class="card">
+    <h2>무엇을 하는 도구인가요?</h2>
+    <p>YouTube Auto Uploader는 운영자가 직접 선택한 영상 파일을 <strong>YouTube 공식 API(YouTube Data API v3)</strong>로
+    운영자 본인의 YouTube 채널에 업로드하는 Windows PC용 프로그램입니다.
+    브라우저를 자동으로 조작하는 매크로나 크롤링 방식이 아니라 Google이 공식적으로 제공하는 업로드 API만 사용합니다.</p>
+    <ul>
+      <li>실행 위치: 운영자 본인의 PC, 로컬 대시보드 <code>http://127.0.0.1:8766</code></li>
+      <li>운영 서버 없음: 별도의 클라우드 서버나 백엔드로 데이터를 보내지 않습니다.</li>
+      <li>대상 채널: 운영자 본인이 소유한 채널(Seoul K-Finds, 코카와 심쿵)</li>
+      <li>일반에 판매·배포하거나 회원가입을 받는 공개 서비스가 아닙니다.</li>
+    </ul>
+  </div>
+
+  <h2>요청하는 Google API 권한</h2>
+  <table>
+    <thead><tr><th>범위(Scope)</th><th>사용 목적</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>youtube.upload</code></td>
+        <td>운영자가 선택한 영상 파일과 메타데이터(제목·설명·태그·공개 범위)를 운영자 본인의 채널에 업로드</td>
+      </tr>
+      <tr>
+        <td><code>youtube.readonly</code></td>
+        <td>로그인한 Google 계정이 실제로 어떤 채널의 소유인지 확인(<code>channels.list</code>)하여, 다른 채널에 잘못 업로드되지 않도록 검증</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>이 두 가지 권한 외에는 요청하지 않으며, 확인된 목적 외로 데이터를 사용하지 않습니다.</p>
+
+  <h2>데이터는 어떻게 다루나요?</h2>
+  <ul>
+    <li>OAuth 로그인 토큰은 <strong>운영자 본인의 PC에만</strong> 파일(<code>tokens/&lt;채널&gt;.json</code>)로 저장됩니다.</li>
+    <li>토큰과 영상 데이터를 제3자 서버로 전송·판매·공유하지 않습니다.</li>
+    <li>새 업로드의 기본 공개 범위는 <code>private</code>(비공개)이며, 운영자가 직접 공개 범위를 바꿉니다.</li>
+    <li>자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</li>
+  </ul>
+
+  <h2>문서</h2>
+  <ul class="linklist">
+    <li>→ <a href="privacy.html"><strong>개인정보처리방침 (Privacy Policy)</strong></a></li>
+    <li>→ <a href="terms.html"><strong>서비스 약관 (Terms of Service)</strong></a></li>
+  </ul>
+
+  <h2>문의</h2>
+  <p>이 도구와 관련된 문의는 아래 이메일로 보내 주세요.<br>
+  이메일: <a href="mailto:bok08150@gmail.com">bok08150@gmail.com</a></p>
+
+  <hr class="lang">
+
+  <section class="en" lang="en">
+    <h1>YouTube Auto Uploader</h1>
+    <p class="lead">A personal tool that runs <strong>only on its owner's own PC</strong> to upload the owner's
+    videos to the owner's own YouTube channels. This page is the application homepage for its Google OAuth 2.0 consent screen.</p>
+    <p class="meta">Operator: individual developer · Last updated: December 25, 2026</p>
+
+    <div class="card">
+      <h2>What it does</h2>
+      <p>YouTube Auto Uploader is a Windows desktop program that uploads video files selected by the owner
+      to the owner's own YouTube channels using the official <strong>YouTube Data API v3</strong>.
+      It does not use browser automation or scraping.</p>
+      <ul>
+        <li>Runs locally at <code>http://127.0.0.1:8766</code>; there is no cloud backend.</li>
+        <li>Target channels: channels owned by the operator (Seoul K-Finds, 코카와 심쿵).</li>
+        <li>Not a public service: no sign-up, sale, or public distribution.</li>
+      </ul>
+    </div>
+
+    <h2>Google API scopes requested</h2>
+    <table>
+      <thead><tr><th>Scope</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>youtube.upload</code></td><td>Upload the selected video file and its metadata (title, description, tags, visibility) to the owner's own channel.</td></tr>
+        <tr><td><code>youtube.readonly</code></td><td>Verify which channel the signed-in Google account owns (<code>channels.list</code>) so that uploads are never sent to the wrong channel.</td></tr>
+      </tbody>
+    </table>
+    <p>No other scopes are requested, and data is not used for any other purpose.</p>
+
+    <h2>How data is handled</h2>
+    <ul>
+      <li>OAuth tokens are stored <strong>only on the owner's own PC</strong> (<code>tokens/&lt;channel&gt;.json</code>).</li>
+      <li>Tokens and video data are never sent to, sold to, or shared with third-party servers.</li>
+      <li>New uploads default to <code>private</code> visibility until the owner changes it.</li>
+      <li>See the <a href="privacy.html">Privacy Policy</a> for details.</li>
+    </ul>
+
+    <h2>Documents</h2>
+    <ul class="linklist">
+      <li>→ <a href="privacy.html"><strong>Privacy Policy</strong></a></li>
+      <li>→ <a href="terms.html"><strong>Terms of Service</strong></a></li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:bok08150@gmail.com">bok08150@gmail.com</a></p>
+  </section>
+
+  <footer class="site">
+    <div>© 2026 YouTube Auto Uploader · 개인용 도구</div>
+    <nav aria-label="바닥글 메뉴">
+      <a href="./">홈</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">서비스 약관</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
